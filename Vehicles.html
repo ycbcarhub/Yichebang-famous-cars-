@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Collection | YCB Automobile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .inventory-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 25px 0;
+    }
+    .inventory-tools input,
+    .inventory-tools select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      color: #222;
+    }
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+    .vehicle-card {
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    }
+    .vehicle-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+    }
+    .vehicle-info { padding: 16px; }
+    .vehicle-info h3 { margin: 0 0 10px; }
+    .vehicle-price {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+    .vehicle-whatsapp {
+      display: block;
+      padding: 12px;
+      text-align: center;
+      background: #168b4b;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: 700;
+    }
+    .vehicle-count { margin: 15px 0; }
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    YCB<span>AUTOMOBILE</span>
+  </a>
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <a href="index.html#contact" class="header-btn">Get A Quote</a>
+</header>
+
+<section class="inventory-hero">
+  <p class="gold-text">YCB AUTOMOBILE COLLECTION</p>
+  <h1>Explore Our <span>Vehicles</span></h1>
+  <p>Discover quality vehicles for your next journey.</p>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <p class="gold-text">OUR VEHICLE COLLECTION</p>
+    <h2>Find Your Next Vehicle</h2>
+  </div>
+
+  <div class="inventory-tools">
+    <input type="search" id="vehicleSearch"
+      placeholder="Search vehicle name...">
+
+    <select id="brandFilter">
+      <option value="all">All Brands</option>
+      <option value="Toyota">Toyota</option>
+      <option value="Honda">Honda</option>
+      <option value="Haval">Haval</option>
+      <option value="Changan">Changan</option>
+      <option value="JAC">JAC</option>
+      <option value="DFSK">DFSK</option>
+      <option value="Jinbei">Jinbei</option>
+      <option value="Baojun">Baojun</option>
+      <option value="Forthing">Forthing</option>
+      <option value="Foton">Foton</option>
+      <option value="Other">Other Brands</option>
+    </select>
+
+    <select id="budgetFilter">
+      <option value="all">All Budgets</option>
+      <option value="under5000">Under $5,000</option>
+      <option value="5000-9999">$5,000 – $9,999</option>
+      <option value="10000-14999">$10,000 – $14,999</option>
+      <option value="15000-24999">$15,000 – $24,999</option>
+      <option value="25000plus">$25,000 and above</option>
+    </select>
+
+    <select id="sortFilter">
+      <option value="default">Default Order</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="az">Name: A to Z</option>
+    </select>
+  </div>
+
+  <p class="vehicle-count" id="vehicleCount"></p>
+
+  <div class="vehicle-grid" id="vehicleGrid">
+
+    <!-- 1 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GAC%20Trumpchi%20GS4%20front%20quarter.jpg" alt="2017 Trumpchi GS4" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2017 Trumpchi GS4</h3>
+        <p>Quality SUV</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=Hello%20YCB%20Automobile%2C%20I%20am%20interested%20in%20the%202017%20Trumpchi%20GS4." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H2%20front.jpg" alt="2016 Haval H2" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H2</h3>
+        <p>Compact SUV</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=Hello%2C%20I%20am%20interested%20in%20the%202016%20Haval%20H2." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chevrolet%20Cavalier%202016.jpg" alt="2016 Chevrolet Cavalier" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Chevrolet Cavalier</h3>
+        <p>Sedan</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=Hello%2C%20I%20am%20interested%20in%20the%202016%20Chevrolet%20Cavalier." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roewe%20RX5.jpg" alt="2016 Roewe RX5" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Roewe RX5</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Roewe%20RX5." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot%203008%20II%20front.jpg" alt="2016 Peugeot 3008" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Peugeot 3008</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Peugeot%203008." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot%20408%20front.jpg" alt="2015 Peugeot 408" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2015 Peugeot 408</h3>
+        <p>Sedan</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202015%20Peugeot%20408." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="vehicle-card" data-brand="Changan" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Changan%20CS75.jpg" alt="2017 Changan CS75" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2017 Changan CS75</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202017%20Changan%20CS75." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20front.jpg" alt="2016 Haval H6" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H6</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Haval%20H6." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roewe%20ei6.jpg" alt="2017 Roewe ei6" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2017 Roewe ei6</h3>
+        <p>Sedan</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202017%20Roewe%20ei6." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="vehicle-card" data-brand="Other" data-price="4312">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Qoros%203%20sedan.jpg" alt="2018 Qoros 3" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2018 Qoros 3</h3>
+        <p>Sedan</p>
+        <p class="vehicle-price">$4,312 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202018%20Qoros%203." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3969">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20front.jpg" alt="2016 Haval H6" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H6</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$3,969 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Haval%20H6." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3969">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20Coupe.jpg" alt="2015 Haval H6 Coupe" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2015 Haval H6 Coupe</h3>
+        <p>SUV Coupe</p>
+        <p class="vehicle-price">$3,969 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202015%20Haval%20H6%20Coupe." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3969">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20Sport.jpg" alt="2018 Haval H6 Sport" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2018 Haval H6 Sport</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$3,969 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202018%20Haval%20H6%20Sport." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="vehicle-card" data-brand="Honda" data-price="3969">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda%20Fit%202nd%20generation.jpg" alt="2012 Honda Fit" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2012 Honda Fit</h3>
+        <p>Hatchback</p>
+        <p class="vehicle-price">$3,969 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202012%20Honda%20Fit." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="vehicle-card" data-brand="Changan" data-price="3332">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Changan%20Kuayue%20King.jpg" alt="2017 Changan Kuayue King X3" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2017 Changan Kuayue King X3</h3>
+        <p>Pickup</p>
+        <p class="vehicle-price">$3,332 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202017%20Changan%20Kuayue%20King%20X3." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="vehicle-card" data-brand="Toyota" data-price="3381">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Yaris%20L%202014.jpg" alt="2014 Toyota Yaris L" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2014 Toyota Yaris L</h3>
+        <p>Compact Sedan</p>
+        <p class="vehicle-price">$3,381 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202014%20Toyota%20Yaris%20L." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3381">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20front.jpg" alt="2016 Haval H6 Manual" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H6 Manual</h3>
+        <p>Manual Transmission</p>
+        <p class="vehicle-price">$3,381 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Haval%20H6%20Manual." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20front.jpg" alt="2016 Haval H6 Automatic" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H6 Automatic</h3>
+        <p>Automatic Transmission</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Haval%20H6%20Automatic." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="vehicle-card" data-brand="Honda" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda%20Fit%202nd%20generation.jpg" alt="2014 Honda Fit" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2014 Honda Fit</h3>
+        <p>Hatchback</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202014%20Honda%20Fit." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="vehicle-card" data-brand="Honda" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Honda%20Fit%202nd%20generation.jpg" alt="2011 Honda Fit" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2011 Honda Fit</h3>
+        <p>Hatchback</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202011%20Honda%20Fit." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 21 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20M6.jpg" alt="2019 Haval M6" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2019 Haval M6</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202019%20Haval%20M6." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 22 -->
+    <div class="vehicle-card" data-brand="Toyota" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Yaris%20L%202014.jpg" alt="2014 Toyota Yaris L" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2014 Toyota Yaris L</h3>
+        <p>Compact Sedan</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202014%20Toyota%20Yaris%20L." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 23 -->
+    <div class="vehicle-card" data-brand="JAC" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/JAC%20Refine%20M5.jpg" alt="2014 JAC Refine M5" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2014 JAC Refine M5</h3>
+        <p>MPV</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202014%20JAC%20Refine%20M5." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 24 -->
+    <div class="vehicle-card" data-brand="Toyota" data-price="3430">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Camry%202011.jpg" alt="2011 Toyota Camry" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2011 Toyota Camry</h3>
+        <p>Sedan</p>
+        <p class="vehicle-price">$3,430 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202011%20Toyota%20Camry." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 25 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3602">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20Sport.jpg" alt="2017 Haval H6 Sport" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2017 Haval H6 Sport</h3>
+        <p>SUV</p>
+        <p class="vehicle-price">$3,602 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202017%20Haval%20H6%20Sport." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 26 -->
+    <div class="vehicle-card" data-brand="DFSK" data-price="4753">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/DFSK%20C37.jpg" alt="2019 DFSK C37" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2019 DFSK C37</h3>
+        <p>Van</p>
+        <p class="vehicle-price">$4,753 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202019%20DFSK%20C37." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 27 -->
+    <div class="vehicle-card" data-brand="Toyota" data-price="4263">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20Corolla%202013.jpg" alt="2013 Toyota Corolla" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2013 Toyota Corolla</h3>
+        <p>Sedan</p>
+        <p class="vehicle-price">$4,263 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202013%20Toyota%20Corolla." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 28 -->
+    <div class="vehicle-card" data-brand="Jinbei" data-price="4410">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jinbei%20Haise.jpg" alt="2019 Jinbei Kuaiyun" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2019 Jinbei Kuaiyun</h3>
+        <p>Commercial Van</p>
+        <p class="vehicle-price">$4,410 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202019%20Jinbei%20Kuaiyun." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 29 -->
+    <div class="vehicle-card" data-brand="Jinbei" data-price="4606">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jinbei%20Haise%20X30L.jpg" alt="2016 Jinbei Haise X30L" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Jinbei Haise X30L</h3>
+        <p>Commercial Van</p>
+        <p class="vehicle-price">$4,606 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Jinbei%20Haise%20X30L." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 30 -->
+    <div class="vehicle-card" data-brand="Baojun" data-price="4606">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baojun%20730.jpg" alt="2016 Baojun 730" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Baojun 730</h3>
+        <p>MPV</p>
+        <p class="vehicle-price">$4,606 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Baojun%20730." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 31 -->
+    <div class="vehicle-card" data-brand="Forthing" data-price="4802">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2012%20Dongfeng-Fengxing%20Lingzhi%20M3%20%28facelift%29%201.6L%2C%20front%202.jpg" alt="2018 Forthing Lingzhi M3" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2018 Forthing Lingzhi M3</h3>
+        <p>MPV</p>
+        <p class="vehicle-price">$4,802 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202018%20Forthing%20Lingzhi%20M3." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 32 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3969">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20front.jpg" alt="2016 Haval H6 Manual" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H6 Manual</h3>
+        <p>Manual Transmission</p>
+        <p class="vehicle-price">$3,969 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Haval%20H6%20Manual." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 33 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="4116">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20Coupe.jpg" alt="2016 Haval H6 Coupe" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2016 Haval H6 Coupe</h3>
+        <p>SUV Coupe</p>
+        <p class="vehicle-price">$4,116 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202016%20Haval%20H6%20Coupe." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 34 -->
+    <div class="vehicle-card" data-brand="Foton" data-price="3626">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Foton%20Xiangling.jpg" alt="2015 Foton Xiangling V1" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2015 Foton Xiangling V1</h3>
+        <p>Mini Truck</p>
+        <p class="vehicle-price">$3,626 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202015%20Foton%20Xiangling%20V1." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 35 -->
+    <div class="vehicle-card" data-brand="Haval" data-price="3822">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haval%20H6%20Coupe.jpg" alt="2015 Haval H6 Coupe" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2015 Haval H6 Coupe</h3>
+        <p>SUV Coupe</p>
+        <p class="vehicle-price">$3,822 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202015%20Haval%20H6%20Coupe." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- 36 -->
+    <div class="vehicle-card" data-brand="Forthing" data-price="4410">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2012%20Dongfeng-Fengxing%20Lingzhi%20M3%20%28facelift%29%201.6L%2C%20front%202.jpg" alt="2018 Forthing Lingzhi M3" loading="lazy">
+      <div class="vehicle-info">
+        <h3>2018 Forthing Lingzhi M3</h3>
+        <p>MPV</p>
+        <p class="vehicle-price">$4,410 FOB</p>
+        <a class="vehicle-whatsapp" href="https://wa.me/573171584687?text=I%20am%20interested%20in%20the%202018%20Forthing%20Lingzhi%20M3." target="_blank">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+    <h3>No vehicles found</h3>
+    <p>Try another search or change your filters.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 YCB Automobile. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("nav");
+
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => nav.classList.toggle("active"));
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => nav.classList.remove("active"));
+    });
+  }
+
+  const search = document.getElementById("vehicleSearch");
+  const brand = document.getElementById("brandFilter");
+  const budget = document.getElementById("budgetFilter");
+  const sort = document.getElementById("sortFilter");
+  const grid = document.getElementById("vehicleGrid");
+  const count = document.getElementById("vehicleCount");
+  const noResults = document.getElementById("noResults");
+
+  function filterVehicles() {
+    const query = search.value.toLowerCase().trim();
+    const selectedBrand = brand.value;
+    const selectedBudget = budget.value;
+    const cards = Array.from(grid.querySelectorAll(".vehicle-card"));
+
+    cards.forEach(card => {
+      const name = card.textContent.toLowerCase();
+      const cardBrand = card.dataset.brand;
+      const price = Number(card.dataset.price);
+
+      const matchesSearch = name.includes(query);
+      const matchesBrand =
+        selectedBrand === "all" || cardBrand === selectedBrand;
+
+      let matchesBudget = true;
+      if (selectedBudget === "under5000") matchesBudget = price < 5000;
+      if (selectedBudget === "5000-9999") matchesBudget = price >= 5000 && price <= 9999;
+      if (selectedBudget === "10000-14999") matchesBudget = price >= 10000 && price <= 14999;
+      if (selectedBudget === "15000-24999") matchesBudget = price >= 15000 && price <= 24999;
+      if (selectedBudget === "25000plus") matchesBudget = price >= 25000;
+
+      card.style.display =
+        matchesSearch && matchesBrand && matchesBudget ? "" : "none";
+    });
+
+    const visible = cards.filter(card => card.style.display !== "none");
+    count.textContent = visible.length + " vehicle(s) found";
+    noResults.style.display = visible.length ? "none" : "block";
+
+    if (sort.value === "low") {
+      cards.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
+    } else if (sort.value === "high") {
+      cards.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+    } else if (sort.value === "az") {
+      cards.sort((a, b) =>
+        a.querySelector("h3").textContent.localeCompare(
+          b.querySelector("h3").textContent
+        )
+      );
+    }
+
+    cards.forEach(card => grid.appendChild(card));
+  }
+
+  
+  search.addEventListener("input", filterVehicles);
+  brand.addEventListener("change", filterVehicles);
+  budget.addEventListener("change", filterVehicles);
+  sort.addEventListener("change", filterVehicles);
+
+  // Professional WhatsApp enquiry for every vehicle
+  document.querySelectorAll(".vehicle-card").forEach(card => {
+    const vehicleName = card.querySelector("h3").textContent.trim();
+    const vehiclePrice = card.querySelector(".vehicle-price").textContent.trim();
+    const whatsapp = card.querySelector(".vehicle-whatsapp");
+
+    if (whatsapp) {
+      const message =
+        `Hello YCB Automobile,
+
+I am interested in your ${vehicleName} listed at ${vehiclePrice}.
+
+Please send me more details and availability.
+
+Thank you.`;
+
+      whatsapp.href =
+        "https://wa.me/573171584687?text=" +
+        encodeURIComponent(message);
+
+      whatsapp.target = "_blank";
+      whatsapp.rel = "noopener noreferrer";
+    }
+  });
+
+  filterVehicles();
+
+  
+</script>
+
+</body>
+</html>
